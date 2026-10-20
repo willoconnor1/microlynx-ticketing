@@ -258,7 +258,7 @@ type ListProps = {
 };
 export function ListView({ tickets, onMenu, onStatus, onMoveRequest, onPatch, onPrint, expandedId, onToggleExpand, drag, setDrag, canReorder, getAlert }: ListProps) {
   const sorted = React.useMemo(
-    () => tickets.filter((t) => t.status === "todo" || t.status === "prog" || t.status === "call" || t.status === "resp" || t.status === "order").sort(sortQueue),
+    () => tickets.filter((t) => t.status === "todo" || t.status === "prog" || t.status === "call" || t.status === "resp" || t.status === "order" || t.status === "invoice").sort(sortQueue),
     [tickets]
   );
   const done = React.useMemo(
@@ -1451,9 +1451,9 @@ export function TopNav({ view, setView, onNew, onMobileMenu, partsCount, maybeCo
 }
 
 /* ================= QUICK MENU ================= */
-const STATUS_ICON: Record<Status, string> = { todo: "circle", prog: "loader", call: "phone", resp: "message-circle", parts: "package-search", maybe: "bookmark", order: "shopping-cart", done: "circle-check", picked: "package-check" };
+const STATUS_ICON: Record<Status, string> = { todo: "circle", prog: "loader", call: "phone", resp: "message-circle", parts: "package-search", maybe: "bookmark", order: "shopping-cart", invoice: "file-text", done: "circle-check", picked: "package-check" };
 /* Garrett wants "Waiting on parts" at the top of the 3-dots menu (the pill menu keeps flow order). */
-const QUICK_STATUS_ORDER: Status[] = ["parts", "maybe", "order", "todo", "prog", "call", "resp", "done", "picked"];
+const QUICK_STATUS_ORDER: Status[] = ["parts", "maybe", "order", "invoice", "todo", "prog", "call", "resp", "done", "picked"];
 export function QuickMenu({ ctx, onClose, onUrgency, onStatus, onEdit, onDelete }: {
   ctx: { x: number; y: number; ticket: Ticket };
   onClose: () => void;
@@ -1464,13 +1464,18 @@ export function QuickMenu({ ctx, onClose, onUrgency, onStatus, onEdit, onDelete 
 }) {
   const t = ctx.ticket;
   const vw = window.innerWidth, vh = window.innerHeight;
-  const W = 210, H = 486;
+  const W = 210;
+  const maxH = vh - 20;
+  const spaceBelow = vh - ctx.y - 10;
+  const spaceAbove = ctx.y - 10;
+  // Open upward if there's more room above than below
+  const flip = spaceBelow < 300 && spaceAbove > spaceBelow;
   const left = Math.max(10, Math.min(ctx.x, vw - W - 10));
-  const top = Math.max(10, Math.min(ctx.y, vh - H - 10));
+  const top = flip ? Math.max(10, ctx.y - Math.min(maxH, spaceAbove)) : Math.min(ctx.y, vh - 10);
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="pop" style={{ left, top }} role="menu">
+      <div className="pop" style={{ left, top, maxHeight: maxH, overflowY: "auto" }} role="menu">
         <button className="pop-item" onClick={() => { onEdit(t); onClose(); }}>
           <Icon name="pencil" />Edit ticket
         </button>
