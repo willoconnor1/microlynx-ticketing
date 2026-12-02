@@ -1,5 +1,13 @@
 # Microlynx Ticketing System
 
+## Client context
+
+**The client card one folder up already loaded** with this file: who they are, the
+commercial shape and the standing rules. You do not need to fetch it.
+
+Deeper client material is in `../_client-info/` and is **not** loaded. Read it for
+agreements, invoices and correspondence. Skip it for routine code work in this repo.
+
 Internal ticketing app for **Microlynx**, a computer/tech repair shop in Gig Harbor, WA.
 Users: **Garrett** (owner), **Marisa** (owner), **Keith** (tech). Password-gated (one shared
 shop password, enforced by `middleware.ts` / `app/login`); hosted on Vercel.
@@ -87,6 +95,26 @@ machine is Intel/x64 where Turbopack native bindings are unavailable).
 - `lib/actions.ts` — `"use server"` actions the client calls (fetch/save/urgency/status/sweep).
 - `lib/schema.ts` — Drizzle table. `app/_client/*` — ported UI (client components).
 - `app/api/cron/archive` — daily archive sweep, the only automatic sweep (backstop; status change archives immediately).
+
+## Shipping safely — read this before touching the database
+`main` **is** production. Every push to `main` deploys to the live shop within about a minute, and
+historically 83% of pushes land while the shop is open with customers at the counter.
+
+- **A schema change without its migration takes the WHOLE app down**, not just the new field.
+  `lib/schema.ts` *describes* the table, it does not create the column. Code that selects a column
+  Postgres doesn't have makes every query fail, so the queue, Parts and Archive all go blank for
+  everyone. This has happened twice (both on 2026-07-29, reverted 7 and 2 minutes later).
+- So: **anything touching `lib/schema.ts`, or adding/renaming a column, goes on a branch, and
+  `npm run db:push` (or the `ALTER TABLE`) runs against the database BEFORE that branch merges.**
+  Never the other way round.
+- **A clean build proves nothing about the database.** `next build` type-checks `lib/schema.ts`
+  happily; a missing column only fails at runtime against real Postgres. The only check that
+  catches it is opening the PR's Vercel preview URL and clicking through the app.
+- Everything else — UI, sorting, styling, copy, new non-DB fields — is safe to ship straight to
+  `main` as before.
+- **If the live site breaks and one push doesn't fix it, stop pushing and tell Will.** A Vercel
+  rollback restores the previous working version in seconds, which is faster and safer than
+  fixing forward while the shop is blind.
 
 ## Conventions
 - Changing a ticket's status MUST update `statusChangedAt` (store handles this).
