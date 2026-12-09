@@ -240,6 +240,7 @@ button{font-family:inherit}
 .avchip.eddie{background:#fde8e8;color:#991b1b}
 .avchip.garrett{background:#cceef2;color:#0e6e82}
 .avchip.marisa{background:#fad8ec;color:#9b2c68}
+.avchip.max{background:#fef3c7;color:#92400e}
 .who-tabs{display:flex;align-items:center;gap:4px;background:var(--gray-100);border-radius:var(--radius-pill);padding:4px}
 .who-tab{border:0;background:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--gray-600);padding:6px 13px;border-radius:var(--radius-pill);white-space:nowrap;transition:all .15s ease}
 .who-tab:hover{color:var(--ink-800)}
@@ -325,6 +326,8 @@ button{font-family:inherit}
 .toggle.people button.garrett.on:hover{background:#e3f6f9;color:#0e6e82}
 .toggle.people button.marisa:hover,.toggle.people button.marisa.on{background:#fad8ec;color:#9b2c68}
 .toggle.people button.marisa.on:hover{background:#fdedf6;color:#9b2c68}
+.toggle.people button.max:hover,.toggle.people button.max.on{background:#fef3c7;color:#92400e}
+.toggle.people button.max.on:hover{background:#fffbeb;color:#92400e}
 .lrow:hover{box-shadow:var(--shadow-sm);border-color:#f0a0a0}
 .lrow .nm{font-weight:700;color:var(--ink-900);font-size:14.5px;line-height:1.25}
 .lrow .ds{font-size:13px;color:var(--gray-600);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
