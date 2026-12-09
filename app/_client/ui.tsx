@@ -92,7 +92,7 @@ function Pop({ anchor, width, height, onClose, children, className = "" }: {
   const left = Math.max(10, Math.min(anchor.left, vw - width - 10));
   const flip = anchor.bottom + 6 + height > vh - 10 && anchor.top - height - 6 > 10;
   const baseTop = flip ? anchor.top - height - 6 : anchor.bottom + 6;
-  const top = baseTop + scrollDelta;
+  const top = baseTop - scrollDelta;
   return (
     <>
       <div className="scrim pick-scrim" onClick={onClose} />
