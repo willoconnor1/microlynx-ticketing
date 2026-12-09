@@ -1,7 +1,7 @@
 /* Shared ticket types, config, and helpers (server + client safe). */
 
 export type Status = "todo" | "prog" | "call" | "resp" | "parts" | "maybe" | "order" | "invoice" | "done" | "picked";
-export type Person = "keith" | "eddie" | "garrett" | "marisa";
+export type Person = "keith" | "eddie" | "garrett" | "marisa" | "max";
 export type DeviceType = "desktop" | "laptop" | "printer" | "aio" | "misc";
 export type ServiceTag = "expedite" | "contract";
 
@@ -10,6 +10,7 @@ export const PEOPLE: { key: Person; label: string }[] = [
   { key: "eddie", label: "Eddie" },
   { key: "garrett", label: "Garrett" },
   { key: "marisa", label: "Marisa" },
+  { key: "max", label: "Max" },
 ];
 
 export const DEVICE_TYPES: { key: DeviceType; label: string }[] = [
