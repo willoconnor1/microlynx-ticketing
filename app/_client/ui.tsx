@@ -74,15 +74,25 @@ export function SvcTag({ tag }: { tag?: ServiceTag | null }) {
 
 /* ---------- anchored popover (shared by the pickers below) ---------- */
 /* Fixed-position dropdown pinned to an anchor rect; flips above when there's no
-   room below. Sits above the ticket modal (which is z-index 90). */
+   room below. Sits above the ticket modal (which is z-index 90).
+   Tracks page scroll so the popup travels with the button it opened from. */
 function Pop({ anchor, width, height, onClose, children, className = "" }: {
   anchor: DOMRect; width: number; height: number;
   onClose: () => void; children: React.ReactNode; className?: string;
 }) {
+  const initialScrollY = React.useRef(window.scrollY);
+  const [scrollDelta, setScrollDelta] = React.useState(0);
+  React.useEffect(() => {
+    const onScroll = () => setScrollDelta(window.scrollY - initialScrollY.current);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const vw = window.innerWidth, vh = window.innerHeight;
   const left = Math.max(10, Math.min(anchor.left, vw - width - 10));
   const flip = anchor.bottom + 6 + height > vh - 10 && anchor.top - height - 6 > 10;
-  const top = flip ? anchor.top - height - 6 : anchor.bottom + 6;
+  const baseTop = flip ? anchor.top - height - 6 : anchor.bottom + 6;
+  const top = baseTop + scrollDelta;
   return (
     <>
       <div className="scrim pick-scrim" onClick={onClose} />
@@ -102,7 +112,7 @@ export function StatusPillMenu({ t, onStatus }: { t: Ticket; onStatus: (id: stri
         <span className="d" />{s.label}
       </button>
       {anchor && (
-        <Pop anchor={anchor} width={176} height={252} onClose={() => setAnchor(null)} className="statmenu">
+        <Pop anchor={anchor} width={176} height={380} onClose={() => setAnchor(null)} className="statmenu">
           {STATUS_ORDER.map((k) => (
             <button key={k} type="button" className={`pop-item stat-opt ${t.status === k ? "on" : ""}`}
               onClick={() => { setAnchor(null); if (k !== t.status) onStatus(t.id, k); }}>
