@@ -83,53 +83,6 @@ button{font-family:inherit}
 .u4{--uc:var(--u4);--ubg:var(--u4-bg);--utint:var(--u4-tint)}
 .u5{--uc:var(--u5);--ubg:var(--u5-bg);--utint:var(--u5-tint)}
 
-/* ============ Dark mode ============ */
-[data-theme="dark"]{
-  --canvas:#111318; --paper:#1a1d26;
-  --ink-900:#edf0f4; --ink-800:#d0d4dc; --ink-700:#b0b6c0;
-  --gray-600:#8a919c; --gray-500:#6b7280; --gray-400:#4b5261;
-  --gray-300:#3c424c; --gray-250:#30353f; --gray-200:#262b35;
-  --gray-150:#1e2230; --gray-100:#181c26;
-  --border:#262b35; --border-strong:#30353f;
-  --shadow-xs:0 1px 2px rgba(0,0,0,.35);
-  --shadow-sm:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.3);
-  --shadow-md:0 4px 12px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.3);
-  --shadow-lg:0 12px 28px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.35);
-  --success-bg:#0d2e1c; --danger-bg:#2d1210; --warning-bg:#2a1e06; --info-bg:#0d1a2e;
-  --acc-soft:color-mix(in srgb,var(--acc) 18%,#111318);
-  --u1-bg:#1a2456; --u1-tint:#151c3c;
-  --u2-bg:#1a2e6e; --u2-tint:#141f4a;
-  --u3-bg:#1a3070; --u3-tint:#14244e;
-  --u4-bg:#1a3270; --u4-tint:#14274e;
-  --u5-bg:#1a3474; --u5-tint:#142850;
-}
-[data-theme="dark"] body{color:var(--ink-700)}
-[data-theme="dark"] .nav{background:rgba(17,19,24,.92)}
-[data-theme="dark"] .nav-tab.on,[data-theme="dark"] .who-tab.on{background:var(--gray-200)}
-[data-theme="dark"] .lrow,[data-theme="dark"] .tcard,[data-theme="dark"] .arow,
-[data-theme="dark"] .vault,[data-theme="dark"] .pop,[data-theme="dark"] .modal,
-[data-theme="dark"] .inp,[data-theme="dark"] .ta,[data-theme="dark"] .btn.ghost,
-[data-theme="dark"] .toggle button,[data-theme="dark"] .notif-chip,
-[data-theme="dark"] .src-btn,[data-theme="dark"] .searchbox,
-[data-theme="dark"] .col.stat .col-head,[data-theme="dark"] .col.urg .ch-count,
-[data-theme="dark"] .uselect .opt{background:var(--paper);border-color:var(--border)}
-[data-theme="dark"] .msheet-inner{background:var(--paper)}
-[data-theme="dark"] .switch .switch-knob{background:var(--gray-300)}
-[data-theme="dark"] .av-stack .avchip+.avchip{box-shadow:0 0 0 1.5px var(--paper)}
-[data-theme="dark"] .lrow.alert::after{box-shadow:0 0 0 1.5px var(--canvas)}
-[data-theme="dark"] .notif-badge{box-shadow:0 0 0 2px var(--paper)}
-/* Status pills — darken backgrounds, lighten text for dark mode */
-[data-theme="dark"] .spill.todo{background:#2d1212;color:#fca5a5}
-[data-theme="dark"] .spill.prog{background:#0d1a2e;color:#93b2dc}
-[data-theme="dark"] .spill.call{background:#082030;color:#67e8f9}
-[data-theme="dark"] .spill.resp{background:#1e1230;color:#c4b5fd}
-[data-theme="dark"] .spill.parts{background:#2d1a0a;color:#fb923c}
-[data-theme="dark"] .spill.maybe{background:#1e222c;color:#9ca3af}
-[data-theme="dark"] .spill.order{background:#2d1020;color:#f9a8d4}
-[data-theme="dark"] .spill.invoice{background:#0d2318;color:#6ee7b7}
-[data-theme="dark"] .spill.done{background:#0d2a18;color:#4ade80}
-[data-theme="dark"] .spill.picked{background:#1e222c;color:#9aa0a8}
-
 /* ============ Top navigation ============ */
 .nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:0 24px;height:62px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .nav-logo{display:flex;align-items:center;gap:12px;flex:none}
