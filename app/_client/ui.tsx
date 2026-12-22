@@ -790,11 +790,6 @@ function RowExpansion({ t, onPatch }: { t: Ticket; onPatch: (id: string, p: Inli
         <textarea className="ta" value={draft.desc} onBlur={flush}
           onChange={(e) => setDraft((p) => ({ ...p, desc: e.target.value }))} />
       </div>
-      <div className="exp-field full">
-        <label className="lbl">Quoted or Approved</label>
-        <input className="inp" placeholder="Amount quoted, approval status…" value={draft.notes} onBlur={flush}
-          onChange={(e) => setDraft((p) => ({ ...p, notes: e.target.value }))} />
-      </div>
       <div className="exp-field">
         <label className="lbl">Drop-off</label>
         <div className="dropoff-row">
@@ -1848,7 +1843,6 @@ export function TicketForm({ editing, today, onSave, onClose }: {
             <textarea className="ta"
               placeholder="Device and the problem in plain words — e.g. &ldquo;MacBook Air, liquid spill, won't boot.&rdquo;"
               value={f.desc} onChange={(e) => set("desc", e.target.value)} />
-            <input className="inp notes-inp" placeholder="Quoted or Approved…" value={f.notes} onChange={(e) => set("notes", e.target.value)} />
           </div>
 
           <div className="field" style={{ marginBottom: 0 }}>
