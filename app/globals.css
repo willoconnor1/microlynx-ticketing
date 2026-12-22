@@ -83,6 +83,72 @@ button{font-family:inherit}
 .u4{--uc:var(--u4);--ubg:var(--u4-bg);--utint:var(--u4-tint)}
 .u5{--uc:var(--u5);--ubg:var(--u5-bg);--utint:var(--u5-tint)}
 
+/* ============ Dark mode ============ */
+[data-theme="dark"]{
+  --canvas:#0f1117; --paper:#181c27;
+  --ink-900:#f0f2f7; --ink-800:#d8dce8; --ink-700:#b8beca;
+  --gray-600:#8e96a2; --gray-500:#6b7280; --gray-400:#4a5260;
+  --gray-300:#353d4a; --gray-250:#2a3240; --gray-200:#222834;
+  --gray-150:#1a1f2c; --gray-100:#161a24;
+  --border:#222834; --border-strong:#2a3240;
+  /* Brighter accent so it reads on dark backgrounds */
+  --acc:#5a8ed4; --acc-soft:color-mix(in srgb,#5a8ed4 15%,#0f1117);
+  /* Urgency foreground: lighter blues so text is visible on dark bg */
+  --u1:#93b4f2; --u2:#8ab2f4; --u3:#82b0f5; --u4:#7ab0f7; --u5:#72aff8;
+  /* Urgency backgrounds: dark navy */
+  --u1-bg:#101e3c; --u1-tint:#0c1630;
+  --u2-bg:#111f40; --u2-tint:#0d1734;
+  --u3-bg:#122144; --u3-tint:#0e1838;
+  --u4-bg:#132348; --u4-tint:#0f193c;
+  --u5-bg:#14254c; --u5-tint:#101a40;
+  /* Semantic status bg */
+  --success-bg:#0d2a1a; --danger-bg:#2a1010; --warning-bg:#2a1e06; --info-bg:#0d1a30;
+  /* Deeper shadows */
+  --shadow-xs:0 1px 2px rgba(0,0,0,.4);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 4px 12px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.35);
+  --shadow-lg:0 12px 28px rgba(0,0,0,.6),0 4px 8px rgba(0,0,0,.4);
+}
+/* Nav */
+[data-theme="dark"] .nav{background:rgba(15,17,23,.94)}
+[data-theme="dark"] .nav-tab.on,[data-theme="dark"] .who-tab.on{background:var(--gray-200);color:var(--acc)}
+/* All #fff-background surfaces */
+[data-theme="dark"] .lrow,
+[data-theme="dark"] .tcard,
+[data-theme="dark"] .arow,
+[data-theme="dark"] .vault,
+[data-theme="dark"] .pop,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .inp,
+[data-theme="dark"] .ta,
+[data-theme="dark"] .btn.ghost,
+[data-theme="dark"] .toggle button,
+[data-theme="dark"] .notif-chip,
+[data-theme="dark"] .src-btn,
+[data-theme="dark"] .searchbox,
+[data-theme="dark"] .col.stat .col-head,
+[data-theme="dark"] .col.urg .ch-count,
+[data-theme="dark"] .uselect .opt{background:var(--paper);border-color:var(--border)}
+[data-theme="dark"] .msheet-inner{background:var(--paper)}
+[data-theme="dark"] .switch .switch-knob{background:var(--gray-300)}
+[data-theme="dark"] .av-stack .avchip+.avchip{box-shadow:0 0 0 1.5px var(--paper)}
+[data-theme="dark"] .lrow.alert::after{box-shadow:0 0 0 1.5px var(--canvas)}
+[data-theme="dark"] .notif-badge{box-shadow:0 0 0 2px var(--paper)}
+/* Status pills — dark backgrounds with legible tinted text */
+[data-theme="dark"] .spill.todo{background:#2d1212;color:#fca5a5} [data-theme="dark"] .spill.todo .d{background:#f87171}
+[data-theme="dark"] .spill.prog{background:#0d1a30;color:#93b4f2} [data-theme="dark"] .spill.prog .d{background:#5a8ed4}
+[data-theme="dark"] .spill.call{background:#082030;color:#67e8f9} [data-theme="dark"] .spill.call .d{background:#22d3ee}
+[data-theme="dark"] .spill.resp{background:#1e1230;color:#c4b5fd} [data-theme="dark"] .spill.resp .d{background:#a78bfa}
+[data-theme="dark"] .spill.parts{background:#2d1a0a;color:#fb923c} [data-theme="dark"] .spill.parts .d{background:#f97316}
+[data-theme="dark"] .spill.maybe{background:#1e222c;color:#9ca3af} [data-theme="dark"] .spill.maybe .d{background:#6b7280}
+[data-theme="dark"] .spill.order{background:#2d1020;color:#f9a8d4} [data-theme="dark"] .spill.order .d{background:#ec4899}
+[data-theme="dark"] .spill.invoice{background:#0d2318;color:#6ee7b7} [data-theme="dark"] .spill.invoice .d{background:#10b981}
+[data-theme="dark"] .spill.done{background:#0d2a18;color:#4ade80} [data-theme="dark"] .spill.done .d{background:#22c55e}
+[data-theme="dark"] .spill.picked{background:#1e222c;color:#9aa0a8} [data-theme="dark"] .spill.picked .d{background:#6b7280}
+/* Theme toggle button — slightly more visible than other nav icons */
+.theme-toggle{color:var(--ink-700) !important}
+.theme-toggle:hover{color:var(--acc) !important;border-color:var(--acc) !important}
+
 /* ============ Top navigation ============ */
 .nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:0 24px;height:62px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .nav-logo{display:flex;align-items:center;gap:12px;flex:none}
