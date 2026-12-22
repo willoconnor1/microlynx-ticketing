@@ -602,7 +602,7 @@ const QueueRow = React.memo(function QueueRow({ t, isNext, dragging, canReorder,
         </span>
         <UrgencyChip u={t.urgency} />
         <div style={{ minWidth: 0 }}>
-          <div className="nm">{t.name}<SvcTag tag={t.serviceTag} /></div>
+          <div className="nm">{t.name}<SvcTag tag={t.serviceTag} /><AvatarStack who={t.assignedTo} /></div>
           <div className="ds">{t.desc}</div>
           {t.status === "parts" && t.partsEta && (() => {
             const [s, e] = t.partsEta.split("/");
@@ -674,7 +674,7 @@ const DoneRow = React.memo(function DoneRow({ t, onStatus, expanded, onToggle, o
         <span className="done-ic"><Icon name="circle-check" size={16} /></span>
         <UrgencyChip u={t.urgency} />
         <div style={{ minWidth: 0 }}>
-          <div className="nm">{t.name}</div>
+          <div className="nm">{t.name}<AvatarStack who={t.assignedTo} /></div>
           <div className="ds">{t.desc}</div>
         </div>
         <span className="meta-mono l-date done-at" title="Completed"><Icon name="check" />{t.statusChangedAt ? fmtDueAt(t.statusChangedAt) : "—"}</span>

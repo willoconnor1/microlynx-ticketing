@@ -329,7 +329,7 @@ button{font-family:inherit}
 .toggle.people button.max:hover,.toggle.people button.max.on{background:#fef9c3;color:#713f12}
 .toggle.people button.max.on:hover{background:#fefce8;color:#713f12}
 .lrow:hover{box-shadow:var(--shadow-sm);border-color:#f0a0a0}
-.lrow .nm{font-weight:700;color:var(--ink-900);font-size:14.5px;line-height:1.25}
+.lrow .nm{font-weight:700;color:var(--ink-900);font-size:14.5px;line-height:1.25;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lrow .ds{font-size:13px;color:var(--gray-600);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* inline phone line under the name — hidden by default; only the phone layout shows it
    (desktop/tablet carry the phone in its own column instead) */
