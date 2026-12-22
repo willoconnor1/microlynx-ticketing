@@ -1406,6 +1406,27 @@ const TABS: [View, string, string][] = [
   ["parts", "package-search", "Waiting on Parts"],
   ["maybe", "bookmark", "Maybe Later"],
 ];
+function DarkModeToggle() {
+  const [dark, setDark] = React.useState(false);
+  React.useEffect(() => {
+    const stored = localStorage.getItem("theme");
+    const isDark = stored === "dark";
+    setDark(isDark);
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  }, []);
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", next ? "dark" : "light");
+  };
+  return (
+    <button className="nav-lock" onClick={toggle} title={dark ? "Light mode" : "Dark mode"} aria-label="Toggle dark mode">
+      <Icon name={dark ? "sun" : "moon"} size={18} />
+    </button>
+  );
+}
+
 export function TopNav({ view, setView, onNew, onMobileMenu, partsCount, maybeCount, notif }: {
   view: View; setView: (v: View) => void; onNew: () => void; onMobileMenu: () => void; partsCount: number; maybeCount: number;
   notif: NotifProps;
@@ -1433,6 +1454,7 @@ export function TopNav({ view, setView, onNew, onMobileMenu, partsCount, maybeCo
       <div className="nav-spacer" />
 
       <NotifBell notif={notif} />
+      <DarkModeToggle />
       <button className="nav-lock notif-settings-btn" onClick={notif.onOpenSettings} title="Settings" aria-label="Settings">
         <Icon name="settings" size={18} />
       </button>
