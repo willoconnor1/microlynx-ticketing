@@ -4,7 +4,7 @@ import React from "react";
 import { todayISO, posBetween, PEOPLE, DEVICE_TYPES, assignees, type Ticket, type Status, type Person } from "@/lib/tickets";
 import {
   fetchState, saveTicketAction, setUrgencyAction, setStatusAction, moveTicketAction,
-  deleteTicketAction, patchTicketAction, searchArchiveAction,
+  deleteTicketAction, patchTicketAction, searchArchiveAction, duplicateTicketAction,
 } from "@/lib/actions";
 import {
   Icon, ListView, PartsView, MaybeView, ArchiveView, TopNav, QuickMenu,
@@ -360,6 +360,9 @@ export default function App({ initialTickets, initialArchive }: { initialTickets
     setTickets((p) => p.filter((x) => x.id !== t.id));
     deleteTicketAction(t.id).then(apply);
   };
+  const duplicateTicket = (t: Ticket) => {
+    duplicateTicketAction(t).then(({ state }) => apply(state));
+  };
   const commitMove = (m: PendingMove) => {
     // Capture neighbors before the move so we can reverse it.
     const grp = ticketsRef.current
@@ -447,10 +450,10 @@ export default function App({ initialTickets, initialArchive }: { initialTickets
   };
 
   let body: React.ReactNode;
-  if (view === "list") body = <ListView tickets={listTickets} onMenu={openMenu} onStatus={setStatus} onMoveRequest={requestMove} onPatch={patchTicket} onPrint={onPrint} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} canReorder={canReorder} getAlert={getAlert} />;
-  else if (view === "parts") body = <PartsView tickets={listTickets} onStatus={setStatus} onMenu={openMenu} onPatch={patchTicket} onPrint={onPrint} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} onMoveRequest={requestMove} canReorder={canReorder} />;
-  else if (view === "maybe") body = <MaybeView tickets={listTickets} onStatus={setStatus} onMenu={openMenu} onPatch={patchTicket} onPrint={onPrint} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} onMoveRequest={requestMove} canReorder={canReorder} />;
-  else body = <ArchiveView archive={visibleArchive} search={search} onStatus={setStatus} onMenu={openMenu} />;
+  if (view === "list") body = <ListView tickets={listTickets} onMenu={openMenu} onStatus={setStatus} onMoveRequest={requestMove} onPatch={patchTicket} onPrint={onPrint} onDuplicate={duplicateTicket} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} canReorder={canReorder} getAlert={getAlert} />;
+  else if (view === "parts") body = <PartsView tickets={listTickets} onStatus={setStatus} onMenu={openMenu} onPatch={patchTicket} onPrint={onPrint} onDuplicate={duplicateTicket} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} onMoveRequest={requestMove} canReorder={canReorder} />;
+  else if (view === "maybe") body = <MaybeView tickets={listTickets} onStatus={setStatus} onMenu={openMenu} onPatch={patchTicket} onPrint={onPrint} onDuplicate={duplicateTicket} expandedId={expandedId} onToggleExpand={toggleExpand} drag={drag} setDrag={setDrag} onMoveRequest={requestMove} canReorder={canReorder} />;
+  else body = <ArchiveView archive={visibleArchive} search={search} onStatus={setStatus} onMenu={openMenu} onDuplicate={duplicateTicket} />;
 
   return (
     <>

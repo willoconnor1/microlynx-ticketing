@@ -259,6 +259,7 @@ type ListProps = {
   onMoveRequest: (m: PendingMove) => void;
   onPatch: (id: string, patch: InlinePatch) => void;
   onPrint: (t: Ticket) => void;
+  onDuplicate: (t: Ticket) => void;
   expandedId: string | null;
   onToggleExpand: (id: string) => void;
   drag: Drag;
@@ -266,7 +267,7 @@ type ListProps = {
   canReorder: boolean; // off while a person filter or search hides rows
   getAlert: (id: string) => boolean; // true while a row should glow (new/moved, unresolved)
 };
-export function ListView({ tickets, onMenu, onStatus, onMoveRequest, onPatch, onPrint, expandedId, onToggleExpand, drag, setDrag, canReorder, getAlert }: ListProps) {
+export function ListView({ tickets, onMenu, onStatus, onMoveRequest, onPatch, onPrint, onDuplicate, expandedId, onToggleExpand, drag, setDrag, canReorder, getAlert }: ListProps) {
   const sorted = React.useMemo(
     () => tickets.filter((t) => t.status === "todo" || t.status === "prog" || t.status === "call" || t.status === "resp" || t.status === "order" || t.status === "invoice").sort(sortQueue),
     [tickets]
@@ -496,7 +497,7 @@ export function ListView({ tickets, onMenu, onStatus, onMoveRequest, onPatch, on
                 onToggle={onToggleExpand}
                 onPatch={onPatch}
                 onGripDown={onGripDown}
-                onStatus={onStatus} onMenu={onMenu} onPrint={onPrint} />;
+                onStatus={onStatus} onMenu={onMenu} onPrint={onPrint} onDuplicate={onDuplicate} />;
               return lineAt === i && dragged
                 ? [<QueueRow key="phantom" t={{ ...dragged, urgency: u }} phantom
                     isNext={false} dragging={false} canReorder={false} alert={false}
@@ -523,7 +524,7 @@ export function ListView({ tickets, onMenu, onStatus, onMoveRequest, onPatch, on
             <span className="ln" />
             <span>{done.length}</span>
           </div>
-          {done.map((t) => <DoneRow key={t.id} t={t} onStatus={onStatus} expanded={expandedId === t.id} onToggle={onToggleExpand} onPatch={onPatch} onPrint={onPrint} onMenu={onMenu} />)}
+          {done.map((t) => <DoneRow key={t.id} t={t} onStatus={onStatus} expanded={expandedId === t.id} onToggle={onToggleExpand} onPatch={onPatch} onPrint={onPrint} onDuplicate={onDuplicate} onMenu={onMenu} />)}
         </>
       )}
 
@@ -558,11 +559,12 @@ type QueueRowProps = {
   onStatus: (id: string, s: Status) => void;
   onMenu: (e: React.MouseEvent, t: Ticket) => void;
   onPrint?: (t: Ticket) => void;
+  onDuplicate?: (t: Ticket) => void;
 };
 
 /* Memoized because dragover re-renders the list up to once per frame while a row is
    dragged — without memo every row repaints on each indicator move. */
-const QueueRow = React.memo(function QueueRow({ t, isNext, dragging, canReorder, alert, expanded, dropBefore, dropAfter, groupU, index, phantom, noOp, onToggle, onPatch, onGripDown, onStatus, onMenu, onPrint }: QueueRowProps) {
+const QueueRow = React.memo(function QueueRow({ t, isNext, dragging, canReorder, alert, expanded, dropBefore, dropAfter, groupU, index, phantom, noOp, onToggle, onPatch, onGripDown, onStatus, onMenu, onPrint, onDuplicate }: QueueRowProps) {
   // Keep the expansion body mounted through the collapse animation, then unmount.
   const [bodyMounted, setBodyMounted] = React.useState(expanded);
   // Two stages: a compact read-only peek first; the pencil opens the full inline editor.
@@ -623,6 +625,7 @@ const QueueRow = React.memo(function QueueRow({ t, isNext, dragging, canReorder,
         <span className="acts">
           <button className="iconbtn tick" title="Mark complete" onClick={(e) => { e.stopPropagation(); onStatus(t.id, "done"); }}><Icon name="check" /></button>
           <button className="iconbtn" title="Print labels" onClick={(e) => { e.stopPropagation(); onPrint?.(t); }}><Icon name="printer" /></button>
+          <button className="iconbtn" title="Duplicate ticket" onClick={(e) => { e.stopPropagation(); onDuplicate?.(t); }}><Icon name="copy" /></button>
           <button className="iconbtn" title="Edit" onClick={openEditor}><Icon name="pencil" /></button>
           <button className="iconbtn" title="Quick change" onClick={(e) => { e.stopPropagation(); onMenu(e, t); }}><Icon name="ellipsis-vertical" /></button>
         </span>
@@ -644,13 +647,14 @@ const QueueRow = React.memo(function QueueRow({ t, isNext, dragging, canReorder,
 });
 
 /* Completed-section row. Memoized for the same reason as QueueRow. */
-const DoneRow = React.memo(function DoneRow({ t, onStatus, expanded, onToggle, onPatch, onPrint, onMenu }: {
+const DoneRow = React.memo(function DoneRow({ t, onStatus, expanded, onToggle, onPatch, onPrint, onDuplicate, onMenu }: {
   t: Ticket;
   onStatus: (id: string, s: Status) => void;
   expanded: boolean;
   onToggle: (id: string) => void;
   onPatch: (id: string, patch: InlinePatch) => void;
   onPrint?: (t: Ticket) => void;
+  onDuplicate?: (t: Ticket) => void;
   onMenu?: (e: React.MouseEvent, t: Ticket) => void;
 }) {
   const [bodyMounted, setBodyMounted] = React.useState(expanded);
@@ -681,6 +685,7 @@ const DoneRow = React.memo(function DoneRow({ t, onStatus, expanded, onToggle, o
         <span className="meta-mono l-phone"><Icon name="phone" />{t.phone}</span>
         <StatusPillMenu t={t} onStatus={onStatus} />
         <span className="acts" onClick={(e) => e.stopPropagation()}>
+          <button className="iconbtn" title="Duplicate ticket" onClick={() => onDuplicate?.(t)}><Icon name="copy" /></button>
           <button className="iconbtn" title="Edit" onClick={openEditor}><Icon name="pencil" /></button>
           <button className="btn pickup" onClick={() => onStatus(t.id, "picked")}>
             <Icon name="package-check" />Picked up
@@ -989,12 +994,13 @@ function sortPartsOrder(a: Ticket, b: Ticket): number {
   if (be) return 1;  // only b has ETA: b first
   return sortEntryOrder(a, b); // neither has ETA: entry order
 }
-export function PartsView({ tickets, onStatus, onMenu, onPatch, onPrint, expandedId, onToggleExpand, drag, setDrag, onMoveRequest, canReorder, statusFilter = "parts", groupLabel = "Waiting on parts", dragFrom = "parts", listClass = "parts-list", emptyTitle = "Nothing waiting on parts", emptyBody = "Set a ticket’s status to “Waiting on parts” and it will park here until the parts arrive." }: {
+export function PartsView({ tickets, onStatus, onMenu, onPatch, onPrint, onDuplicate, expandedId, onToggleExpand, drag, setDrag, onMoveRequest, canReorder, statusFilter = “parts”, groupLabel = “Waiting on parts”, dragFrom = “parts”, listClass = “parts-list”, emptyTitle = “Nothing waiting on parts”, emptyBody = “Set a ticket’s status to “Waiting on parts” and it will park here until the parts arrive.” }: {
   tickets: Ticket[];
   onStatus: (id: string, s: Status) => void;
   onMenu: (e: React.MouseEvent, t: Ticket) => void;
   onPatch: (id: string, patch: InlinePatch) => void;
   onPrint: (t: Ticket) => void;
+  onDuplicate?: (t: Ticket) => void;
   expandedId: string | null;
   onToggleExpand: (id: string) => void;
   drag: Drag;
@@ -1156,7 +1162,7 @@ export function PartsView({ tickets, onStatus, onMenu, onPatch, onPrint, expande
           groupU={0} index={i}
           expanded={expandedId === t.id} onToggle={onToggleExpand} onPatch={onPatch}
           onGripDown={onGripDown}
-          onStatus={onStatus} onMenu={onMenu} onPrint={onPrint} />;
+          onStatus={onStatus} onMenu={onMenu} onPrint={onPrint} onDuplicate={onDuplicate} />;
         return (!noOpTarget && target === i && dragged)
           ? [<QueueRow key="phantom" t={dragged} phantom
               isNext={false} dragging={false} canReorder={false} alert={false}
@@ -1185,9 +1191,10 @@ export function MaybeView(props: Omit<Parameters<typeof PartsView>[0], "statusFi
    view shows the last 7 days; searching looks across EVERY archived record, so
    history is never out of reach. */
 
-const ArchiveRow = React.memo(function ArchiveRow({ t, onStatus, onMenu }: {
+const ArchiveRow = React.memo(function ArchiveRow({ t, onStatus, onMenu, onDuplicate }: {
   t: Ticket; onStatus: (id: string, s: Status) => void;
   onMenu?: (e: React.MouseEvent, t: Ticket) => void;
+  onDuplicate?: (t: Ticket) => void;
 }) {
   const [expanded, setExpanded] = React.useState(false);
   const [bodyMounted, setBodyMounted] = React.useState(false);
@@ -1205,6 +1212,7 @@ const ArchiveRow = React.memo(function ArchiveRow({ t, onStatus, onMenu }: {
         <span className="meta-mono a-in"><Icon name="calendar" />In {fmtDate(t.dropoff)}{t.dropoffAmPm ? ` · ${t.dropoffAmPm}` : ""}</span>
         <Charger yes={t.charger} />
         <span className="archd"><span className="lbl2">Picked up</span>{t.archivedAt ? fmtDate(t.archivedAt) : "—"}</span>
+        <button className="iconbtn" title="Duplicate ticket" onClick={(e) => { e.stopPropagation(); onDuplicate?.(t); }}><Icon name="copy" /></button>
         <button className="iconbtn" title="Picked up by mistake? Send back to Completed"
           onClick={(e) => { e.stopPropagation(); onStatus(t.id, "done"); }}>
           <Icon name="rotate-ccw" size={15} />
@@ -1221,9 +1229,10 @@ const ArchiveRow = React.memo(function ArchiveRow({ t, onStatus, onMenu }: {
   );
 });
 
-export function ArchiveView({ archive, search, onStatus, onMenu }: {
+export function ArchiveView({ archive, search, onStatus, onMenu, onDuplicate }: {
   archive: Ticket[]; search: string; onStatus: (id: string, s: Status) => void;
   onMenu: (e: React.MouseEvent, t: Ticket) => void;
+  onDuplicate?: (t: Ticket) => void;
 }) {
   const q = (search || "").trim().toLowerCase();
   const today = todayISO();
@@ -1249,7 +1258,7 @@ export function ArchiveView({ archive, search, onStatus, onMenu }: {
           <div className="es">{q ? "Try a different name, device, or ticket number." : "Tickets land here the moment they're marked picked up. Older records are still on file — search to find them."}</div>
         </div>
       ) : list.map((t) => (
-        <ArchiveRow key={t.id} t={t} onStatus={onStatus} onMenu={onMenu} />
+        <ArchiveRow key={t.id} t={t} onStatus={onStatus} onMenu={onMenu} onDuplicate={onDuplicate} />
       ))}
     </div>
   );
